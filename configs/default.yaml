@@ -1,0 +1,63 @@
+# Default Configuration for Multihead Dual-Attention Chronic Lung Disease & Severity Model
+
+project:
+  name: "Multihead Attention Model for Chronic Lung Disease Classification and Severity Grading"
+  seed: 42
+
+data:
+  data_dir: "data"
+  outputs_dir: "outputs"
+  manifest_path: "outputs/manifest.csv"
+  audit_report_path: "outputs/dataset_audit.json"
+  severity_annotations_csv: null  # Optional CSV with columns: filename (or relative_path), severity_score
+  severity_thresholds: null       # Optional list/dict of dataset-defined thresholds, e.g. {"Mild": [0, 2], "Moderate": [2, 5], "Severe": [5, 10]}
+  class_folder_map:
+    Enphysema: "Emphysema"
+    fibrosis: "Fibrosis"
+    normal: "Normal"
+    pneumonia: "Pneumonia"
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  quarantine_cross_class_duplicates: true
+
+preprocessing:
+  image_size: 224
+  denoiser: "bilateral"          # Options: none, gaussian, median, bilateral, nlm
+  enhancement: "clahe"           # Options: none, clahe, hist_eq
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+
+model:
+  backbone: "densenet121"
+  pretrained: true
+  attention_type: "dual"         # Options: none, channel, spatial, dual
+  attention_fusion: "parallel_residual"  # Options: parallel_residual, sequential, gated
+  reduction_ratio: 16
+  spatial_kernel_size: 7
+  dropout: 0.3
+  hidden_dim: 256
+
+training:
+  epochs: 30
+  batch_size: 32
+  num_workers: 2
+  optimizer: "AdamW"             # Options: AdamW, Adam, SGD
+  lr: 0.0003
+  weight_decay: 0.0001
+  scheduler: "ReduceLROnPlateau" # Options: ReduceLROnPlateau, CosineAnnealingLR
+  early_stopping_patience: 7
+  cls_loss_weight: 1.0
+  sev_loss_weight: 1.0
+  sev_loss_type: "smooth_l1"     # Options: smooth_l1, mse
+  use_class_weights: true
+  use_amp: true
+
+hpa:
+  n_trials: 10
+  epochs_per_trial: 8
+  timeout_seconds: null
+  study_name: "densenet121_dual_attention_hpa"

@@ -1,0 +1,58 @@
+{
+  "data_dir": "/content/PROJECT/data",
+  "total_scanned_valid_images": 5045,
+  "total_included_images": 4953,
+  "total_excluded_images": 92,
+  "corrupted_images_count": 0,
+  "corrupted_images": [],
+  "unsupported_files_count": 0,
+  "cross_class_duplicate_groups": 46,
+  "cross_class_duplicate_images": 92,
+  "within_class_duplicate_groups": 0,
+  "classes": [
+    "Emphysema",
+    "Fibrosis",
+    "Normal",
+    "Pneumonia"
+  ],
+  "label_to_idx": {
+    "Emphysema": 0,
+    "Fibrosis": 1,
+    "Normal": 2,
+    "Pneumonia": 3
+  },
+  "unique_patients_included": 3479,
+  "multi_class_patients": 43,
+  "patient_leakage_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "formats": {
+    "PNG": 2932,
+    "JPG": 2049,
+    "JPEG": 64
+  },
+  "split_class_distribution": {
+    "test": {
+      "Emphysema": 366,
+      "Fibrosis": 73,
+      "Normal": 152,
+      "Pneumonia": 151
+    },
+    "train": {
+      "Emphysema": 1710,
+      "Fibrosis": 343,
+      "Normal": 712,
+      "Pneumonia": 702
+    },
+    "val": {
+      "Emphysema": 366,
+      "Fibrosis": 74,
+      "Normal": 153,
+      "Pneumonia": 151
+    }
+  },
+  "severity_annotations_present": 0,
+  "severity_source": null
+}

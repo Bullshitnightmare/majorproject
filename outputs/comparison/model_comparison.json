@@ -1,0 +1,54 @@
+[
+  {
+    "model": "DenseNet121 (Baseline)",
+    "attention_type": "none",
+    "best_epoch": 19,
+    "val_accuracy": 0.7432795698924731,
+    "test_accuracy": 0.7412398921832885,
+    "test_precision_macro": 0.5497451105118396,
+    "test_recall_macro": 0.5946231693798605,
+    "test_f1_macro": 0.5698263056374139,
+    "test_roc_auc": 0.9180199333724852,
+    "test_mae": null,
+    "test_rmse": null
+  },
+  {
+    "model": "DenseNet121 + Channel Attention",
+    "attention_type": "channel",
+    "best_epoch": 2,
+    "val_accuracy": 0.7688172043010753,
+    "test_accuracy": 0.7884097035040432,
+    "test_precision_macro": 0.747091143461369,
+    "test_recall_macro": 0.7819536860870118,
+    "test_f1_macro": 0.7529877241774792,
+    "test_roc_auc": 0.948189297609711,
+    "test_mae": null,
+    "test_rmse": null
+  },
+  {
+    "model": "DenseNet121 + Spatial Attention",
+    "attention_type": "spatial",
+    "best_epoch": 4,
+    "val_accuracy": 0.7513440860215054,
+    "test_accuracy": 0.7762803234501348,
+    "test_precision_macro": 0.8336261482427245,
+    "test_recall_macro": 0.6482105007071913,
+    "test_f1_macro": 0.6601476326879379,
+    "test_roc_auc": 0.9414001389518021,
+    "test_mae": null,
+    "test_rmse": null
+  },
+  {
+    "model": "DenseNet121 + Dual Attention (Proposed)",
+    "attention_type": "dual",
+    "best_epoch": 3,
+    "val_accuracy": 0.7526881720430108,
+    "test_accuracy": 0.7762803234501348,
+    "test_precision_macro": 0.7849629037678443,
+    "test_recall_macro": 0.7300486932231092,
+    "test_f1_macro": 0.7448090449441226,
+    "test_roc_auc": 0.9370051085092469,
+    "test_mae": null,
+    "test_rmse": null
+  }
+]

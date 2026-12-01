@@ -1,0 +1,81 @@
+{
+  "device": "cuda",
+  "classes": [
+    "Emphysema",
+    "Fibrosis",
+    "Normal",
+    "Pneumonia"
+  ],
+  "best_epoch": 3,
+  "best_val_score": 0.730887593474641,
+  "best_val_metrics": {
+    "loss": 0.6149481724026382,
+    "cls_loss": 0.6149481724026382,
+    "sev_loss": 0.0,
+    "accuracy": 0.7526881720430108,
+    "precision_macro": 0.7505027529305389,
+    "recall_macro": 0.6991242249676858,
+    "f1_macro": 0.7090870149062715,
+    "precision_weighted": 0.7601282960425094,
+    "recall_weighted": 0.7526881720430108,
+    "f1_weighted": 0.7494574140747318,
+    "roc_auc_ovr_macro": 0.9223790489217005,
+    "confusion_matrix": [
+      [
+        291,
+        6,
+        69,
+        0
+      ],
+      [
+        23,
+        33,
+        18,
+        0
+      ],
+      [
+        43,
+        1,
+        86,
+        23
+      ],
+      [
+        1,
+        0,
+        0,
+        150
+      ]
+    ],
+    "has_severity_gt": false,
+    "valid_count": 0,
+    "mae": null,
+    "rmse": null
+  },
+  "hparams": {
+    "epochs": 20,
+    "batch_size": 64,
+    "num_workers": 2,
+    "optimizer": "AdamW",
+    "lr": 0.0004499418607586335,
+    "weight_decay": 0.0006720930050156114,
+    "scheduler": "ReduceLROnPlateau",
+    "early_stopping_patience": 7,
+    "cls_loss_weight": 1.0,
+    "sev_loss_weight": 0.4,
+    "sev_loss_type": "smooth_l1",
+    "use_class_weights": true,
+    "use_amp": true,
+    "dropout": 0.4,
+    "attention_type": "dual"
+  },
+  "model_config": {
+    "backbone": "densenet121",
+    "pretrained": true,
+    "attention_type": "dual",
+    "attention_fusion": "parallel_residual",
+    "reduction_ratio": 16,
+    "spatial_kernel_size": 7,
+    "dropout": 0.4,
+    "hidden_dim": 256
+  }
+}

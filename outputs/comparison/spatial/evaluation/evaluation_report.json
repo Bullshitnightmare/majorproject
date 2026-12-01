@@ -1,0 +1,95 @@
+{
+  "checkpoint_path": "outputs/comparison/spatial/training/best_model.pt",
+  "checkpoint_epoch": 4,
+  "test_sample_count": 742,
+  "classes": [
+    "Emphysema",
+    "Fibrosis",
+    "Normal",
+    "Pneumonia"
+  ],
+  "severity_thresholds_configured": false,
+  "severity_regression_plot_generated": false,
+  "metrics": {
+    "loss": 0.5924541054951212,
+    "cls_loss": 0.5924541054951212,
+    "sev_loss": 0.0,
+    "accuracy": 0.7762803234501348,
+    "precision_macro": 0.8336261482427245,
+    "recall_macro": 0.6482105007071913,
+    "f1_macro": 0.6601476326879379,
+    "precision_weighted": 0.790574704570053,
+    "recall_weighted": 0.7762803234501348,
+    "f1_weighted": 0.7466854085644636,
+    "roc_auc_ovr_macro": 0.9414001389518021,
+    "confusion_matrix": [
+      [
+        335,
+        0,
+        31,
+        0
+      ],
+      [
+        56,
+        12,
+        5,
+        0
+      ],
+      [
+        58,
+        0,
+        78,
+        16
+      ],
+      [
+        0,
+        0,
+        0,
+        151
+      ]
+    ],
+    "per_class_report": {
+      "Emphysema": {
+        "precision": 0.7461024498886414,
+        "recall": 0.9153005464480874,
+        "f1-score": 0.8220858895705522,
+        "support": 366.0
+      },
+      "Fibrosis": {
+        "precision": 1.0,
+        "recall": 0.1643835616438356,
+        "f1-score": 0.2823529411764706,
+        "support": 73.0
+      },
+      "Normal": {
+        "precision": 0.6842105263157895,
+        "recall": 0.5131578947368421,
+        "f1-score": 0.5864661654135338,
+        "support": 152.0
+      },
+      "Pneumonia": {
+        "precision": 0.9041916167664671,
+        "recall": 1.0,
+        "f1-score": 0.949685534591195,
+        "support": 151.0
+      },
+      "accuracy": 0.7762803234501348,
+      "macro avg": {
+        "precision": 0.8336261482427245,
+        "recall": 0.6482105007071913,
+        "f1-score": 0.6601476326879379,
+        "support": 742.0
+      },
+      "weighted avg": {
+        "precision": 0.790574704570053,
+        "recall": 0.7762803234501348,
+        "f1-score": 0.7466854085644636,
+        "support": 742.0
+      }
+    },
+    "has_severity_gt": false,
+    "valid_count": 0,
+    "mae": null,
+    "rmse": null
+  }
+}

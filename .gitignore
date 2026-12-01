@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.log
+
+# Frontend dependencies (compiled bundle is tracked in app/static/)
+frontend/node_modules/
+
+# Large archive (>100MB GitHub limit; contents are already extracted in outputs/)
+outputs_colab.zip
+
+# Ephemeral preprocessing cache and redundant last-epoch checkpoints
+outputs/.preprocessed_cache/
+outputs/**/last_model.pt
